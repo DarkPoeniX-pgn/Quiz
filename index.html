@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin: 0;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 20px; }
+  #question { font-size: 1.5rem; margin: 20px; max-width: 500px; }
+  .answers { display: flex; flex-direction: column; gap: 15px; margin: 20px; width: 100%; max-width: 400px; }
+  button {
+    padding: 15px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+  }
+  button:hover { background: rgba(255,255,255,0.35); }
+  #score { font-size: 1.3rem; margin: 10px; }
+  .back-btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>❓ Quiz</h1>
+  <div id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div id="score">Punkte: 0 / 0</div>
+  <a href="https://DarkPoeniX-pgn.github.io/Spielewelt-/" class="back-btn">← Zurück zur Auswahl</a>
+
+<script>
+const questions = [
+  { q: "Wie viele Beine hat eine Spinne?", a: ["6", "8", "10", "4"], c: 1 },
+  { q: "Welche Farbe hat die Sonne?", a: ["Blau", "Grün", "Gelb", "Rot"], c: 2 },
+  { q: "Wie viele Tage hat eine Woche?", a: ["5", "6", "7", "8"], c: 2 },
+  { q: "Was ist 5 + 3?", a: ["7", "8", "9", "6"], c: 1 },
+  { q: "Welches Tier sagt 'Miau'?", a: ["Hund", "Katze", "Kuh", "Vogel"], c: 1 }
+];
+
+let current = 0;
+let score = 0;
+let total = 0;
+
+function showQuestion() {
+  if (current >= questions.length) {
+    document.getElementById('question').textContent = 'Fertig! Du hast ' + score + ' von ' + total + ' richtig.';
+    document.getElementById('answers').innerHTML = '<button onclick="restart()">Nochmal spielen</button>';
+    return;
+  }
+  const q = questions[current];
+  document.getElementById('question').textContent = q.q;
+  const answersDiv = document.getElementById('answers');
+  answersDiv.innerHTML = '';
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = ans;
+    btn.onclick = () => check(i);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function check(i) {
+  total++;
+  if (i === questions[current].c) score++;
+  document.getElementById('score').textContent = 'Punkte: ' + score + ' / ' + total;
+  current++;
+  showQuestion();
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  total = 0;
+  document.getElementById('score').textContent = 'Punkte: 0 / 0';
+  showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
